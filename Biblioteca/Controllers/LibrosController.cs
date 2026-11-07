@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Biblioteca.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 public class LibrosController : Controller
 {
     private readonly BibliotecaContext _context;
@@ -13,12 +15,14 @@ public class LibrosController : Controller
         _context = context;
     }
 
+    [AllowAnonymous]
     // GET: LIBROS
     public async Task<IActionResult> Index()    
     {
         return View(await _context.Libro.ToListAsync());
     }
 
+    [AllowAnonymous]
     // GET: LIBROS/Details/5
     public async Task<IActionResult> Details(int? id)
     {
