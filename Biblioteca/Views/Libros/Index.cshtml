@@ -15,9 +15,11 @@
             <th>
                 @Html.DisplayNameFor(model => model.Titulo)
             </th>
+            @*
             <th>
                 @Html.DisplayNameFor(model => model.AutorId)
             </th>
+            *@
             <th>
                 @Html.DisplayNameFor(model => model.Autor)
             </th>
@@ -33,11 +35,13 @@
             <td>
                 @Html.DisplayFor(model => item.Titulo)
             </td>
+            @*
             <td>
                 @Html.DisplayFor(model => item.AutorId)
             </td>
+            *@
             <td>
-                @Html.DisplayFor(model => item.Autor)
+                @Html.DisplayFor(model => item.Autor.Nombre)
             </td>
             <td>
                 @Html.DisplayFor(model => item.AnioPublicacion)

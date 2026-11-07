@@ -19,7 +19,8 @@ public class LibrosController : Controller
     // GET: LIBROS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Libro.ToListAsync());
+        //return View(await _context.Libro.ToListAsync());
+        return View(await _context.Libro.Include(l => l.Autor).ToListAsync());
     }
 
     [AllowAnonymous]
