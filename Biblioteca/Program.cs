@@ -6,7 +6,9 @@ var connectionString = builder.Configuration.GetConnectionString("BibliotecaCont
 
 builder.Services.AddDbContext<BibliotecaContext>(options => options.UseSqlServer(connectionString));
 
-builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false).AddEntityFrameworkStores<BibliotecaContext>();
+builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
+   .AddEntityFrameworkStores<BibliotecaContext>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
