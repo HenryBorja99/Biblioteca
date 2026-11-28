@@ -18,7 +18,7 @@ namespace Biblioteca.Models
         */
         [Display(Name = "Autor")]
         public int AutorId { get; set; }
-        public Autor? Autor { get; set; }
+        public Autor Autor { get; set; } = null!;
 
         [Range(1410, 2200, ErrorMessage = "El año de publicación debe estar entre 1410 y 2200.")]
         [Display(Name = "Año de Publicación")]

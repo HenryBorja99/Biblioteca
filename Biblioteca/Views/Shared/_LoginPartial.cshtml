@@ -6,7 +6,18 @@
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <span class="nav-link text-dark">Hola, @User.Identity?.Name</span>
+            @*<span class="nav-link text-dark">Hola, @User.Identity?.Name</span>*@
+            <span class="nav-link text-dark">
+                Hola, @User.Identity?.Name
+                @if (User.IsInRole("Bibliotecario"))
+                {
+                    <text>(Bibliotecario)</text>
+                }
+                else if (User.IsInRole("Estudiante"))
+                {
+                    <text>(Estudiante)</text>
+                }
+            </span>
         </li>
         <li class="nav-item">
             <form asp-area="Identity" asp-page="/Account/Logout"
