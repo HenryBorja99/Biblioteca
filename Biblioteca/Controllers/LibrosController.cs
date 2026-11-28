@@ -5,7 +5,7 @@ using Biblioteca.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Authorization;
 
-[Authorize]
+[Authorize (Roles = "Bibliotecario")]
 public class LibrosController : Controller
 {
     private readonly BibliotecaContext _context;

@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Biblioteca.Models;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize(Roles = "Bibliotecario")]
 public class AutoresController : Controller
 {
     private readonly BibliotecaContext _context;
@@ -13,16 +15,19 @@ public class AutoresController : Controller
     }
 
     // GET: AUTORS
+    [AllowAnonymous]
     public async Task<IActionResult> Index()    
     {
         return View(await _context.Autor.ToListAsync());
     }
 
     // GET: AUTORS/Details/5
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
         {
+
             return NotFound();
         }
 

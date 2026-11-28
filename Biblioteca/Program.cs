@@ -25,7 +25,29 @@ using (var scope = app.Services.CreateScope())
         if (!await roleManager.RoleExistsAsync(rol))
             await roleManager.CreateAsync(new IdentityRole(rol));
     }
+
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+    var bibliotecario = await userManager.FindByEmailAsync("bibliotecario@hbtechworks.com");
+    if (bibliotecario == null)
+    {
+        bibliotecario = new ApplicationUser { UserName = "bibliotecario@hbtechworks.com", Email = "bibliotecario@hbtechworks.com", EmailConfirmed = true };
+        await userManager.CreateAsync(bibliotecario, "Biblio123!");
+        //await userManager.AddToRoleAsync(bibliotecario, "Bibliotecario"); 
+    }
+    if (!await userManager.IsInRoleAsync(bibliotecario, "Bibliotecario"))
+        await userManager.AddToRoleAsync(bibliotecario, "Bibliotecario");
+
+
+        var usuario1 = await userManager.FindByEmailAsync("hbborja99@gmail.com");
+    if (usuario1 == null)
+    {
+        usuario1 = new ApplicationUser { UserName = "hbborja99@gmail.com", Email = "hbborja99@gmail.com", EmailConfirmed = true };
+        await userManager.CreateAsync(usuario1, "Usuario123!");
+        await userManager.AddToRoleAsync(usuario1, "Estudiante");
+    }
 }
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
